@@ -6,8 +6,8 @@
 
 **A Tactical Slate & Emerald floating chess move helper for Android.**
 
-[![Download SlateMate.apk](https://img.shields.io/badge/⬇%20DOWNLOAD%20APK-SlateMate.apk-10B981?style=for-the-badge&logo=android&logoColor=white)](../../releases/latest/download/SlateMate.apk)
-[![Latest Release](https://img.shields.io/badge/View-Releases-1E2733?style=for-the-badge&logo=github&logoColor=34D399)](../../releases/latest)
+[![Download SlateMate.apk](https://img.shields.io/badge/⬇%20DOWNLOAD%20APK-SlateMate.apk-10B981?style=for-the-badge&logo=android&logoColor=white)](dist/SlateMate.apk?raw=true)
+[![Open APK File](https://img.shields.io/badge/Open%20File-dist%2FSlateMate.apk-1E2733?style=for-the-badge&logo=github&logoColor=34D399)](dist/SlateMate.apk)
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-34D399?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
@@ -24,12 +24,12 @@
 
 ## Download & Install on Android
 
-> **Direct APK Download:** Click the green **Download APK** button above (or open [**Releases**](../../releases/latest) on the right sidebar).
+> **Direct APK Download:** Tap the green **DOWNLOAD APK** button above (make sure you are signed into GitHub if this repository is private).
 
-1. Tap **[Download SlateMate.apk](../../releases/latest/download/SlateMate.apk)** on your Android phone (if you just pushed this repo, wait ~2 minutes for the [**Build & Release SlateMate APK**](../../actions) workflow to finish).
+1. Tap **[Download SlateMate.apk](dist/SlateMate.apk?raw=true)** (or open **[`dist/SlateMate.apk`](dist/SlateMate.apk)** and tap the **Download raw file** icon).
 2. Open the downloaded **`SlateMate.apk`** in your phone's **Files** app.
 3. Allow **Install unknown apps** if Android prompts you, then tap **Install**.
-4. *(Optional)* To float the move pill over other apps, expand the board (`+`), tap **Overlay**, and allow **Display over other apps**.
+4. *(Optional)* Open **SlateMate**, tap **`+`**, and enable **Overlay** to float the move pill above other chess apps.
 
 ---
 
