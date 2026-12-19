@@ -6,9 +6,8 @@
 
 **A Tactical Slate & Emerald floating chess move helper for Android.**
 
-[![Download SlateMate.apk](https://img.shields.io/badge/⬇%20DOWNLOAD-SlateMate.apk-10B981?style=for-the-badge&logo=android&logoColor=white)](assets/SlateMate.apk?raw=true)
-[![Download SlateMate.html](https://img.shields.io/badge/⬇%20DOWNLOAD-SlateMate.html-1E2733?style=for-the-badge&logo=googlechrome&logoColor=34D399)](assets/SlateMate.html?raw=true)
-[![Open assets folder](https://img.shields.io/badge/Browse-assets%2F-1A2532?style=for-the-badge&logo=github&logoColor=F1F5F9)](assets)
+[![Single-File App](https://img.shields.io/badge/Single--File%20App-SlateMate.html-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](assets/SlateMate.html)
+[![APK Workflow](https://img.shields.io/badge/APK%20Builder-build--apk.yml-1E2733?style=for-the-badge&logo=githubactions&logoColor=34D399)](github-workflow/build-apk.yml)
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-34D399?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
@@ -23,41 +22,34 @@
 
 ---
 
-## Direct Downloads (`assets/` Folder)
+## Use Right Now on Android Chrome (Zero APK Needed)
 
-Everything ready to download is inside the **[`assets/`](assets)** folder:
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/docs`**, then tap **Save**.
+3. Wait ~1 minute and open `https://<your-username>.github.io/<repo-name>/` in **Chrome on Android**.
+4. Tap **⋮ → Add to Home screen** to install SlateMate.
 
-| File | Description | Download |
-| :--- | :--- | :--- |
-| **`SlateMate.apk`** | Full native Android app with floating system overlay | [Download APK](assets/SlateMate.apk?raw=true) |
-| **`SlateMate.html`** | Single-file HTML/CSS/JS chess helper (works in Chrome) | [Download HTML](assets/SlateMate.html?raw=true) |
-| **`logo.png`** | App knight emblem icon | [Download Logo](assets/logo.png?raw=true) |
-| **`banner.png`** | Repository showcase hero banner | [Download Banner](assets/banner.png?raw=true) |
-
-*(Note: If AI Studio's GitHub push skips binary `.apk` files, you can download `assets/SlateMate.apk` directly from the AI Studio file explorer, or copy [`github-workflow/build-apk.yml`](github-workflow/build-apk.yml) into **Actions → New workflow** on GitHub so GitHub attaches it to **Releases** automatically.)*
+*(You can also open **[`assets/SlateMate.html`](assets/SlateMate.html)** and download the raw 50 KB file directly.)*
 
 ---
 
-## Instant Browser / PWA Mode (No APK Needed)
+## Download `SlateMate.apk` (Built by GitHub Actions)
 
-1. Open **Settings → Pages** on GitHub.
-2. Set **Source** to **Deploy from a branch**, pick **`main`** and **`/docs`**, then tap **Save**.
-3. Open `https://<your-username>.github.io/<repo-name>/` in **Chrome on Android** and tap **⋮ → Add to Home screen**.
+Binary `.apk` files (20 MB) are too heavy for normal repo browsing and web sync, so GitHub Actions builds and publishes **`SlateMate.apk`** directly to **Releases**:
+
+1. Open **[`github-workflow/build-apk.yml`](github-workflow/build-apk.yml)** and copy the whole file.
+2. Tap **Actions → New workflow → set up a workflow yourself**.
+3. Name it **`.github/workflows/build-apk.yml`**, paste, and tap **Commit changes**.
+4. Open **Settings → Actions → General → Workflow permissions**, pick **Read and write permissions**, and tap **Save**.
+5. After the run finishes (~2–3 min), download **`SlateMate.apk`** from **Releases** (or **Actions → Artifacts**).
 
 ---
 
-## Features
+## Files in `assets/`
 
-| Feature | Native Android App | Single-File HTML (`assets/SlateMate.html`) |
-| :--- | :---: | :---: |
-| **Tiny Pop-Up Mode** (draggable dark pill, `e2 to e4` only) | ✅ | ✅ |
-| **System-Wide Floating Overlay** (`SYSTEM_ALERT_WINDOW`) | ✅ | — |
-| **One-Tap Swap (`You: White / Black`) & `+` Expand** | ✅ | ✅ |
-| **Engine** | Offline Kotlin Alpha-Beta | Stockfish 10.0.2 + Alpha-Beta Fallback |
-| **Interactive 8×8 Board** (castling, en passant, auto-queen) | ✅ | ✅ |
-| **Emerald Suggestion Arrow & 1-Line Tactical Tip** | ✅ | ✅ |
-| **Strength (`Easy`/`Medium`/`Strong`), Opacity Slider, Paste FEN** | ✅ | ✅ |
-| **Export Standalone HTML (`SlateMate.html`)** | ✅ (`Save Standalone HTML App`) | Built-in |
+- **[`assets/SlateMate.html`](assets/SlateMate.html)** — Standalone single-file HTML/CSS/JS chess move helper (50 KB)
+- **[`assets/logo.png`](assets/logo.png)** — App knight emblem
+- **[`assets/banner.png`](assets/banner.png)** — Repository showcase banner
 
 ---
 
