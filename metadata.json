@@ -1,0 +1,6 @@
+{
+  "name": "SlateMate",
+  "description": "Floating dark-mode Android chess move helper with system overlay pill, expandable 8x8 learning board, move arrows, and offline alpha-beta engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
