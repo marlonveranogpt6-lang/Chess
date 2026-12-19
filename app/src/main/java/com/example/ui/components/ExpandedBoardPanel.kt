@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Refresh
@@ -91,6 +92,7 @@ fun ExpandedBoardPanel(
   onShowArrowChange: (Boolean) -> Unit,
   onLoadFen: (String) -> Boolean,
   onClearFenError: () -> Unit,
+  onSaveHtml: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var fenInput by remember { mutableStateOf("") }
@@ -249,6 +251,14 @@ fun ExpandedBoardPanel(
             }
           },
           modifier = Modifier.weight(1.1f).testTag("action_overlay_button"),
+        )
+        BoardActionChip(
+          icon = Icons.Rounded.Download,
+          label = stringResource(R.string.btn_save_html),
+          enabled = true,
+          active = false,
+          onClick = onSaveHtml,
+          modifier = Modifier.weight(1.1f).testTag("action_save_html_button"),
         )
       }
 

@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -91,6 +92,26 @@ fun SlateMateScreen(viewModel: ChessViewModel = viewModel()) {
     rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
       if (OverlayService.canDrawOverlays(context)) {
         OverlayService.start(context)
+      }
+    }
+
+  val saveHtmlLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri ->
+      if (uri != null) {
+        val savedOk =
+          runCatching {
+            context.assets.open("slatemate.html").use { input ->
+              context.contentResolver.openOutputStream(uri)?.use { output ->
+                input.copyTo(output)
+              } ?: error("OutputStream null")
+            }
+          }.isSuccess
+        Toast.makeText(
+          context,
+          if (savedOk) context.getString(R.string.html_saved_toast)
+          else context.getString(R.string.html_save_failed),
+          Toast.LENGTH_SHORT,
+        ).show()
       }
     }
 
@@ -228,6 +249,7 @@ fun SlateMateScreen(viewModel: ChessViewModel = viewModel()) {
             onShowArrowChange = { show -> viewModel.setShowArrow(show) },
             onLoadFen = { fen -> viewModel.loadFen(fen) },
             onClearFenError = { viewModel.clearFenError() },
+            onSaveHtml = { saveHtmlLauncher.launch("SlateMate.html") },
           )
         }
       }
