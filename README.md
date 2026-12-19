@@ -6,9 +6,6 @@
 
 **A Tactical Slate & Emerald floating chess move helper for Android.**
 
-[![Download SlateMate.apk](https://img.shields.io/badge/⬇%20DOWNLOAD%20APK-SlateMate.apk-10B981?style=for-the-badge&logo=android&logoColor=white)](dist/SlateMate.apk?raw=true)
-[![Open APK File](https://img.shields.io/badge/Open%20File-dist%2FSlateMate.apk-1E2733?style=for-the-badge&logo=github&logoColor=34D399)](dist/SlateMate.apk)
-
 ![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-34D399?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Engine](https://img.shields.io/badge/Engine-Offline%20Alpha--Beta-10B981?style=flat-square)
@@ -22,14 +19,21 @@
 
 ---
 
-## Download & Install on Android
+## How to Download & Install the APK
 
-> **Direct APK Download:** Tap the green **DOWNLOAD APK** button above (make sure you are signed into GitHub if this repository is private).
+> **Important:** Make sure you are **signed into GitHub** in your browser (or set this repository to **Public**). External downloaders cannot access private repositories.
 
-1. Tap **[Download SlateMate.apk](dist/SlateMate.apk?raw=true)** (or open **[`dist/SlateMate.apk`](dist/SlateMate.apk)** and tap the **Download raw file** icon).
-2. Open the downloaded **`SlateMate.apk`** in your phone's **Files** app.
-3. Allow **Install unknown apps** if Android prompts you, then tap **Install**.
-4. *(Optional)* Open **SlateMate**, tap **`+`**, and enable **Overlay** to float the move pill above other chess apps.
+### Option 1 — From GitHub Releases (Recommended)
+1. Open the **Releases** section on this repository page (on mobile, tap the repository menu or scroll below the file list to **Releases**).
+2. Tap **SlateMate v1.0 (Android APK)** → **Assets** → **`SlateMate.apk`** to download it.
+3. Open **`SlateMate.apk`** in your phone's **Files** app, allow **Install unknown apps** if asked, and tap **Install**.
+
+### Option 2 — From GitHub Actions
+1. Tap the **Actions** tab at the top of this repository.
+2. Open the latest **Build & Release SlateMate APK** run ([workflow file](.github/workflows/build-apk.yml)).
+3. Scroll down to **Artifacts** and tap **SlateMate-APK** to download the zip containing `SlateMate.apk`.
+
+*(If you just pushed to GitHub, wait ~2–3 minutes for the **Actions** build to finish generating the APK.)*
 
 ---
 
