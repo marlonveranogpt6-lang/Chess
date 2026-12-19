@@ -252,14 +252,6 @@ fun ExpandedBoardPanel(
           },
           modifier = Modifier.weight(1.1f).testTag("action_overlay_button"),
         )
-        BoardActionChip(
-          icon = Icons.Rounded.Download,
-          label = stringResource(R.string.btn_save_html),
-          enabled = true,
-          active = false,
-          onClick = onSaveHtml,
-          modifier = Modifier.weight(1.1f).testTag("action_save_html_button"),
-        )
       }
 
       // Overlay Permission Hint (if not granted yet)
@@ -460,6 +452,30 @@ fun ExpandedBoardPanel(
           text = state.fenError,
           color = CrimsonCheck,
           style = MaterialTheme.typography.labelSmall,
+        )
+      }
+
+      OutlinedButton(
+        onClick = onSaveHtml,
+        border = BorderStroke(1.dp, SlateBorder),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = TextSecondary),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+        modifier =
+          Modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag("action_save_html_button"),
+      ) {
+        Icon(
+          imageVector = Icons.Rounded.Download,
+          contentDescription = null,
+          modifier = Modifier.size(16.dp),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+          text = stringResource(R.string.btn_save_html),
+          style = MaterialTheme.typography.labelMedium,
+          color = TextPrimary,
         )
       }
     }

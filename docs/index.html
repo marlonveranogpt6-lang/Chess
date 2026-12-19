@@ -74,26 +74,24 @@
       padding: 2px 4px;
       border-radius: 999px;
       background: rgba(15, 23, 32, var(--pill-alpha));
-      border: 1px solid rgba(39, 53, 69, calc(min(1, var(--pill-alpha) + 0.12)));
+      border: 1px solid rgba(39, 53, 69, 0.95);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       touch-action: none;
       cursor: grab;
       transform: translate3d(0, 0, 0);
-      transition: box-shadow 0.15s ease;
+      will-change: transform;
     }
 
-    .floating-pill:active {
-      cursor: grabbing;
-    }
+    .floating-pill:active { cursor: grabbing; }
 
     .pill-btn {
       position: relative;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      min-height: 46px;
       border: none;
       border-radius: 50%;
       background: transparent;
@@ -103,34 +101,26 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
+      touch-action: manipulation;
     }
 
-    .pill-btn:active {
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .pill-btn:active { background: rgba(255, 255, 255, 0.1); }
 
     .side-dot {
       position: absolute;
       right: 8px;
       bottom: 8px;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       border: 1px solid var(--border);
     }
 
-    .side-dot.white {
-      background: #F8FAFC;
-      border-color: #475569;
-    }
-
-    .side-dot.black {
-      background: #0F172A;
-      border-color: #94A3B8;
-    }
+    .side-dot.white { background: #F8FAFC; border-color: #475569; }
+    .side-dot.black { background: #0F172A; border-color: #94A3B8; }
 
     .pill-move {
-      min-width: 92px;
+      min-width: 96px;
       padding: 0 8px;
       text-align: center;
       font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -141,14 +131,8 @@
       white-space: nowrap;
     }
 
-    .pill-move.thinking {
-      color: var(--amber);
-    }
-
-    .pill-move.waiting {
-      color: var(--text-sec);
-      font-size: 13px;
-    }
+    .pill-move.thinking { color: var(--amber); }
+    .pill-move.waiting { color: var(--text-sec); font-size: 13px; }
 
     /* EXPANDED BOARD PANEL */
     .panel {
@@ -186,7 +170,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
     }
 
@@ -196,6 +180,24 @@
       border-radius: 50%;
       border: 1px solid var(--border);
     }
+
+    .header-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .engine-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      font-family: ui-monospace, monospace;
+    }
+    .engine-chip.sf { color: var(--emerald-bright); border-color: rgba(16, 185, 129, 0.45); }
 
     .status-chip {
       font-size: 12px;
@@ -250,7 +252,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 3px;
+      padding: 2px;
     }
 
     .sq.light { background: var(--sq-light); }
@@ -333,12 +335,12 @@
     }
 
     .action-btn {
-      min-height: 44px;
+      min-height: 46px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-elev);
       color: var(--text);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -347,12 +349,7 @@
       cursor: pointer;
     }
 
-    .action-btn:disabled {
-      color: var(--text-muted);
-      opacity: 0.55;
-      cursor: default;
-    }
-
+    .action-btn:disabled { color: var(--text-muted); opacity: 0.55; cursor: default; }
     .action-btn.active {
       background: var(--emerald-glow);
       border-color: var(--emerald);
@@ -366,7 +363,7 @@
     }
 
     .seg-btn {
-      min-height: 40px;
+      min-height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-elev);
@@ -391,8 +388,8 @@
     }
 
     .switch-btn {
-      width: 48px;
-      height: 28px;
+      width: 50px;
+      height: 30px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-elev);
@@ -401,15 +398,12 @@
       padding: 0;
     }
 
-    .switch-btn.on {
-      background: var(--emerald);
-      border-color: var(--emerald);
-    }
+    .switch-btn.on { background: var(--emerald); border-color: var(--emerald); }
 
     .switch-knob {
       position: absolute;
-      top: 3px;
-      left: 3px;
+      top: 4px;
+      left: 4px;
       width: 20px;
       height: 20px;
       border-radius: 50%;
@@ -417,17 +411,9 @@
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
-    .switch-btn.on .switch-knob {
-      transform: translateX(20px);
-      background: var(--bg);
-    }
+    .switch-btn.on .switch-knob { transform: translateX(20px); background: var(--bg); }
 
-    .slider-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .slider-wrap { display: flex; flex-direction: column; gap: 4px; }
     .slider-label {
       display: flex;
       justify-content: space-between;
@@ -438,18 +424,15 @@
     input[type="range"] {
       width: 100%;
       accent-color: var(--emerald-bright);
-      height: 24px;
+      height: 28px;
     }
 
-    .fen-row {
-      display: flex;
-      gap: 8px;
-    }
+    .fen-row { display: flex; gap: 8px; }
 
     .fen-input {
       flex: 1;
       min-width: 0;
-      min-height: 44px;
+      min-height: 46px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -458,16 +441,14 @@
       font-family: ui-monospace, monospace;
       font-size: 12px;
       user-select: text;
+      -webkit-user-select: text;
     }
 
-    .fen-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-    }
+    .fen-input:focus { outline: none; border-color: var(--emerald); }
 
     .fen-btn {
-      min-height: 44px;
-      padding: 0 14px;
+      min-height: 46px;
+      padding: 0 16px;
       border-radius: 10px;
       border: 1px solid rgba(16, 185, 129, 0.65);
       background: transparent;
@@ -477,12 +458,7 @@
       cursor: pointer;
     }
 
-    .fen-error {
-      font-size: 11px;
-      color: var(--crimson);
-      display: none;
-    }
-
+    .fen-error { font-size: 11px; color: var(--crimson); display: none; }
     .fen-error.show { display: block; }
   </style>
 </head>
@@ -513,7 +489,10 @@
           <span id="panelSideDot" class="side-badge-dot" style="background:#F8FAFC;border-color:#475569;"></span>
           <span id="panelSideLabel">You: White</span>
         </div>
-        <span id="statusChip" class="status-chip">White turn</span>
+        <div class="header-chips">
+          <span id="engineChip" class="engine-chip">Local AI</span>
+          <span id="statusChip" class="status-chip">White turn</span>
+        </div>
       </div>
 
       <div class="tip-bar">
@@ -567,23 +546,25 @@
   (() => {
     "use strict";
 
-    // Inline PWA manifest via Blob URL
+    // Inline PWA manifest via Blob URL (only on http/https so relative start_url never errors)
     try {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0B1117"/><path d="M36 106h56l-5-14c0-26-7-50-23-62l-6-7-7 9-8-6v11L27 54l3 10 13-3 12-6c-2 15-15 25-19 37z" fill="#10B981"/></svg>`;
-      const manifest = {
-        name: "SlateMate",
-        short_name: "SlateMate",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#0B1117",
-        theme_color: "#0B1117",
-        icons: [{ src: "data:image/svg+xml," + encodeURIComponent(iconSvg), sizes: "192x192", type: "image/svg+xml" }]
-      };
-      const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(mBlob);
-      document.head.appendChild(link);
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0B1117"/><path d="M36 106h56l-5-14c0-26-7-50-23-62l-6-7-7 9-8-6v11L27 54l3 10 13-3 12-6c-2 15-15 25-19 37z" fill="#10B981"/></svg>`;
+        const manifest = {
+          name: "SlateMate",
+          short_name: "SlateMate",
+          start_url: location.href,
+          display: "standalone",
+          background_color: "#0B1117",
+          theme_color: "#0B1117",
+          icons: [{ src: "data:image/svg+xml," + encodeURIComponent(iconSvg), sizes: "192x192", type: "image/svg+xml" }]
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(link);
+      }
     } catch (_) {}
 
     const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -617,7 +598,7 @@
     }
 
     function parseFen(fen) {
-      const parts = fen.trim().split(/\s+/);
+      const parts = String(fen || "").trim().split(/\s+/);
       if (parts.length < 2) return null;
       const ranks = parts[0].split("/");
       if (ranks.length !== 8) return null;
@@ -865,19 +846,34 @@
       return genPseudo(st).filter(m => !inCheck(applyMove(st, m).board, st.turn));
     }
 
-    // Fallback Alpha-Beta Minimax with PST & Opening Book
-    const PAWN_PST = [
-      0,0,0,0,0,0,0,0, 5,10,10,-20,-20,10,10,5, 5,-5,-10,0,0,-10,-5,5, 0,0,0,24,24,0,0,0,
-      5,5,12,28,28,12,5,5, 12,12,22,32,32,22,12,12, 50,50,50,50,50,50,50,50, 0,0,0,0,0,0,0,0
-    ];
-    const KNIGHT_PST = [
-      -50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,5,5,0,-20,-40, -30,5,12,16,16,12,5,-30, -30,0,16,22,22,16,0,-30,
-      -30,5,16,22,22,16,5,-30, -30,0,12,16,16,12,0,-30, -40,-20,0,0,0,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50
-    ];
-    const BISHOP_PST = [
-      -20,-10,-10,-10,-10,-10,-10,-20, -10,6,0,0,0,0,6,-10, -10,10,10,12,12,10,10,-10, -10,0,12,14,14,12,0,-10,
-      -10,6,6,14,14,6,6,-10, -10,0,6,10,10,6,0,-10, -10,0,0,0,0,0,0,-10, -20,-10,-10,-10,-10,-10,-10,-20
-    ];
+    // Complete Piece-Square Tables (indexed for White rank 1 -> 8)
+    const PST = {
+      p: [
+        0,0,0,0,0,0,0,0, 5,10,10,-20,-20,10,10,5, 5,-5,-10,0,0,-10,-5,5, 0,0,0,24,24,0,0,0,
+        5,5,12,28,28,12,5,5, 12,12,22,32,32,22,12,12, 50,50,50,50,50,50,50,50, 0,0,0,0,0,0,0,0
+      ],
+      n: [
+        -50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,5,5,0,-20,-40, -30,5,12,16,16,12,5,-30, -30,0,16,22,22,16,0,-30,
+        -30,5,16,22,22,16,5,-30, -30,0,12,16,16,12,0,-30, -40,-20,0,0,0,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50
+      ],
+      b: [
+        -20,-10,-10,-10,-10,-10,-10,-20, -10,6,0,0,0,0,6,-10, -10,10,10,12,12,10,10,-10, -10,0,12,14,14,12,0,-10,
+        -10,6,6,14,14,6,6,-10, -10,0,6,10,10,6,0,-10, -10,0,0,0,0,0,0,-10, -20,-10,-10,-10,-10,-10,-10,-20
+      ],
+      r: [
+        0,0,4,8,8,4,0,0, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5,
+        -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 5,12,12,12,12,12,12,5, 0,0,0,0,0,0,0,0
+      ],
+      q: [
+        -20,-10,-10,-5,-5,-10,-10,-20, -10,0,5,0,0,0,0,-10, -10,5,5,5,5,5,0,-10, 0,0,5,5,5,5,0,-5,
+        -5,0,5,5,5,5,0,-5, -10,0,5,5,5,5,0,-10, -10,0,0,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20
+      ],
+      k: [
+        20,30,10,0,0,10,30,20, 20,20,0,0,0,0,20,20, -10,-20,-20,-20,-20,-20,-20,-10, -20,-30,-30,-40,-40,-30,-30,-20,
+        -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30
+      ]
+    };
+
     const BOOK = {
       "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -": "e2e4",
       "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3": "c7c5",
@@ -895,19 +891,17 @@
         const w = isWhite(p);
         const t = p.toLowerCase();
         const pstSq = w ? sq : ((7 - Math.floor(sq / 8)) * 8 + (sq % 8));
-        let v = PIECE_VAL[t];
-        if (t === "p") v += PAWN_PST[pstSq];
-        else if (t === "n") v += KNIGHT_PST[pstSq];
-        else if (t === "b") v += BISHOP_PST[pstSq];
+        const v = PIECE_VAL[t] + (PST[t] ? PST[t][pstSq] : 0);
         score += w ? v : -v;
       }
       return st.turn === "w" ? score : -score;
     }
 
-    function fallbackSearch(st, depth) {
+    // Proper Iterative-Deepening Alpha-Beta with clean abort (never returns bogus mid-tree scores)
+    function fallbackSearch(st, maxDepth, budgetMs = 550) {
       const legal = genLegal(st);
       if (!legal.length) return null;
-      if (depth >= 3) {
+      if (maxDepth >= 3) {
         const uci = BOOK[toFen(st, false)];
         if (uci) {
           const f = parseSq(uci.slice(0, 2)), t = parseSq(uci.slice(2, 4));
@@ -915,27 +909,55 @@
           if (m) return m;
         }
       }
-      const deadline = performance.now() + 750;
-      function orderMoves(list, board) {
-        return list.slice().sort((a, b) => (board[b.to] ? 10 : 0) - (board[a.to] ? 10 : 0));
+
+      const deadline = performance.now() + budgetMs;
+      let aborted = false;
+      let nodes = 0;
+
+      function scoreMove(m, board, preferred) {
+        if (preferred && m.from === preferred.from && m.to === preferred.to) return 100000;
+        const cap = board[m.to];
+        if (cap || m.ep) {
+          const victim = m.ep ? PIECE_VAL.p : PIECE_VAL[cap.toLowerCase()];
+          const attacker = PIECE_VAL[board[m.from].toLowerCase()];
+          return 10000 + victim * 10 - attacker;
+        }
+        return m.promo ? 9000 : 0;
       }
+
       function negamax(node, d, alpha, beta) {
-        if (d <= 0 || performance.now() > deadline) return evalPos(node);
-        const moves = orderMoves(genLegal(node), node.board);
-        if (!moves.length) return inCheck(node.board, node.turn) ? -900000 - d : 0;
+        if ((++nodes & 255) === 0 && performance.now() > deadline) {
+          aborted = true;
+          return 0;
+        }
+        if (d <= 0) return evalPos(node);
+        const raw = genLegal(node);
+        if (!raw.length) return inCheck(node.board, node.turn) ? -900000 - d : 0;
+        raw.sort((a, b) => scoreMove(b, node.board, null) - scoreMove(a, node.board, null));
         let best = -1e9;
-        for (const m of moves) {
+        for (const m of raw) {
           const val = -negamax(applyMove(node, m), d - 1, -beta, -alpha);
+          if (aborted) return 0;
           if (val > best) best = val;
           if (val > alpha) alpha = val;
           if (alpha >= beta) break;
         }
         return best;
       }
-      let bestMove = legal[0], bestVal = -1e9;
-      for (const m of orderMoves(legal, st.board)) {
-        const v = -negamax(applyMove(st, m), depth - 1, -1e9, 1e9);
-        if (v > bestVal) { bestVal = v; bestMove = m; }
+
+      let bestMove = legal[0];
+      for (let d = 1; d <= maxDepth; d++) {
+        aborted = false;
+        const ordered = legal.slice().sort((a, b) => scoreMove(b, st.board, bestMove) - scoreMove(a, st.board, bestMove));
+        let iterBest = ordered[0], iterVal = -1e9;
+        for (const m of ordered) {
+          const v = -negamax(applyMove(st, m), d - 1, -1e9, 1e9);
+          if (aborted) break;
+          if (v > iterVal) { iterVal = v; iterBest = m; }
+        }
+        if (aborted) break;
+        bestMove = iterBest;
+        if (Math.abs(iterVal) > 850000) break;
       }
       return bestMove;
     }
@@ -961,55 +983,94 @@
       return "Improves piece activity";
     }
 
-    // Stockfish.js v10.0.2 Blob Worker
+    // Stockfish.js v10.0.2 Blob Worker with non-blocking readiness tracking
     let sfWorker = null;
-    let sfReady = false;
+    let sfState = "idle"; // idle | loading | ready | failed
     let sfPendingResolve = null;
 
+    function setEngineBadge() {
+      const chip = document.getElementById("engineChip");
+      if (!chip) return;
+      if (sfState === "ready") {
+        chip.textContent = "Stockfish";
+        chip.className = "engine-chip sf";
+      } else {
+        chip.textContent = "Local AI";
+        chip.className = "engine-chip";
+      }
+    }
+
     function initStockfish() {
-      if (sfWorker || !navigator.onLine) return;
+      if (sfState !== "idle" || !navigator.onLine) {
+        if (!navigator.onLine) sfState = "failed";
+        setEngineBadge();
+        return;
+      }
+      sfState = "loading";
       try {
         const code = `importScripts("https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js");`;
         const blob = new Blob([code], { type: "application/javascript" });
         const url = URL.createObjectURL(blob);
         sfWorker = new Worker(url);
+
+        const loadTimer = setTimeout(() => {
+          if (sfState === "loading") {
+            sfState = "failed";
+            try { sfWorker.terminate(); } catch (_) {}
+            sfWorker = null;
+            setEngineBadge();
+          }
+        }, 6000);
+
         sfWorker.onmessage = (e) => {
-          const line = String(e.data || "");
-          if (line === "uciok" || line === "readyok") sfReady = true;
-          if (line.startsWith("bestmove ") && sfPendingResolve) {
+          const line = String(e.data || "").trim();
+          if (line === "uciok") {
+            sfWorker.postMessage("isready");
+          } else if (line === "readyok") {
+            clearTimeout(loadTimer);
+            sfState = "ready";
+            setEngineBadge();
+          } else if (line.startsWith("bestmove ") && sfPendingResolve) {
             const uci = line.split(/\s+/)[1];
             const res = sfPendingResolve;
             sfPendingResolve = null;
             res(uci);
           }
         };
+
         sfWorker.onerror = () => {
+          clearTimeout(loadTimer);
+          sfState = "failed";
           try { sfWorker.terminate(); } catch (_) {}
           sfWorker = null;
-          sfReady = false;
+          setEngineBadge();
           if (sfPendingResolve) {
             const res = sfPendingResolve;
             sfPendingResolve = null;
             res(null);
           }
         };
+
         sfWorker.postMessage("uci");
       } catch (_) {
+        sfState = "failed";
         sfWorker = null;
+        setEngineBadge();
       }
     }
 
     function queryStockfish(fen, depth) {
       return new Promise((resolve) => {
-        if (!sfWorker || !navigator.onLine) return resolve(null);
+        if (sfState !== "ready" || !sfWorker || !navigator.onLine) return resolve(null);
         let settled = false;
         const timer = setTimeout(() => {
           if (!settled) {
             settled = true;
             sfPendingResolve = null;
+            try { sfWorker.postMessage("stop"); } catch (_) {}
             resolve(null);
           }
-        }, 3200);
+        }, 3000);
         sfPendingResolve = (uci) => {
           if (!settled) {
             settled = true;
@@ -1095,8 +1156,17 @@
     const btnLoadFen = document.getElementById("btnLoadFen");
     const fenError = document.getElementById("fenError");
 
-    // Draggable Floating Pill
+    // Draggable Floating Pill with viewport clamping
     let dragX = 0, dragY = 0, dragging = false, startPX = 0, startPY = 0, baseDX = 0, baseDY = 0;
+    function clampPillPos() {
+      const maxX = Math.max(24, (window.innerWidth - pill.offsetWidth) / 2 - 8);
+      const maxY = Math.max(40, window.innerHeight - pill.offsetHeight - 24);
+      dragX = Math.max(-maxX, Math.min(maxX, dragX));
+      dragY = Math.max(0, Math.min(maxY, dragY));
+      pill.style.transform = expanded ? "translate3d(0, 0, 0)" : `translate3d(${dragX}px, ${dragY}px, 0)`;
+    }
+    window.addEventListener("resize", clampPillPos);
+
     pill.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || expanded) return;
       dragging = true;
@@ -1104,15 +1174,13 @@
       startPY = e.clientY;
       baseDX = dragX;
       baseDY = dragY;
-      pill.setPointerCapture(e.pointerId);
+      try { pill.setPointerCapture(e.pointerId); } catch (_) {}
     });
     pill.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const maxX = Math.max(24, (window.innerWidth - pill.offsetWidth) / 2);
-      const maxY = Math.max(40, window.innerHeight - pill.offsetHeight - 24);
-      dragX = Math.max(-maxX, Math.min(maxX, baseDX + (e.clientX - startPX)));
-      dragY = Math.max(0, Math.min(maxY, baseDY + (e.clientY - startPY)));
-      pill.style.transform = `translate3d(${dragX}px, ${dragY}px, 0)`;
+      dragX = baseDX + (e.clientX - startPX);
+      dragY = baseDY + (e.clientY - startPY);
+      clampPillPos();
     });
     pill.addEventListener("pointerup", () => { dragging = false; });
     pill.addEventListener("pointercancel", () => { dragging = false; });
@@ -1124,22 +1192,15 @@
     }
 
     function render() {
-      // Side indicators
       pillSideDot.className = "side-dot " + (playerSide === "w" ? "white" : "black");
       panelSideDot.style.background = playerSide === "w" ? "#F8FAFC" : "#0F172A";
       panelSideDot.style.borderColor = playerSide === "w" ? "#475569" : "#94A3B8";
       panelSideLabel.textContent = playerSide === "w" ? "You: White" : "You: Black";
 
-      // Expand state
       boardPanel.classList.toggle("open", expanded);
       expandIcon.innerHTML = expanded ? `<path d="M5 12h14"/>` : `<path d="M12 5v14M5 12h14"/>`;
-      if (expanded) {
-        pill.style.transform = "translate3d(0, 0, 0)";
-      } else {
-        pill.style.transform = `translate3d(${dragX}px, ${dragY}px, 0)`;
-      }
+      clampPillPos();
 
-      // Status chip
       const legal = genLegal(state);
       const chk = inCheck(state.board, state.turn);
       statusChip.className = "status-chip";
@@ -1155,7 +1216,6 @@
       btnArrowToggle.setAttribute("aria-checked", String(showArrow));
       document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.strength === strength));
 
-      // Board Grid
       boardGrid.innerHTML = "";
       const kSq = chk ? state.board.indexOf(state.turn === "w" ? "K" : "k") : -1;
       for (let vRow = 0; vRow < 8; vRow++) {
@@ -1196,7 +1256,6 @@
         }
       }
 
-      // Emerald Arrow Overlay
       arrowSvg.innerHTML = "";
       if (showArrow && suggestedMove) {
         const centerOf = (sq) => {
@@ -1278,21 +1337,24 @@
       const t0 = performance.now();
       const sfDepth = strength === "easy" ? 2 : (strength === "medium" ? 6 : 10);
       const jsDepth = strength === "easy" ? 2 : (strength === "medium" ? 3 : 4);
+      const jsBudget = strength === "easy" ? 180 : (strength === "medium" ? 350 : 650);
 
       let chosen = null;
-      const uci = await queryStockfish(toFen(state), sfDepth);
-      if (nonce !== searchNonce) return;
-      if (uci && uci.length >= 4) {
-        const f = parseSq(uci.slice(0, 2)), t = parseSq(uci.slice(2, 4));
-        chosen = legal.find(m => m.from === f && m.to === t) || null;
+      if (sfState === "ready") {
+        const uci = await queryStockfish(toFen(state), sfDepth);
+        if (nonce !== searchNonce) return;
+        if (uci && uci.length >= 4) {
+          const f = parseSq(uci.slice(0, 2)), t = parseSq(uci.slice(2, 4));
+          chosen = legal.find(m => m.from === f && m.to === t) || null;
+        }
       }
       if (!chosen) {
-        await new Promise(r => setTimeout(r, 40));
+        await new Promise(r => setTimeout(r, 25));
         if (nonce !== searchNonce) return;
-        chosen = fallbackSearch(state, jsDepth);
+        chosen = fallbackSearch(state, jsDepth, jsBudget);
       }
       const elapsed = performance.now() - t0;
-      if (elapsed < 160) await new Promise(r => setTimeout(r, 160 - elapsed));
+      if (elapsed < 150) await new Promise(r => setTimeout(r, 150 - elapsed));
       if (nonce !== searchNonce || !chosen) return;
 
       suggestedMove = chosen;
@@ -1300,6 +1362,21 @@
       pillMoveText.textContent = `${sqName(chosen.from)} to ${sqName(chosen.to)}`;
       currentTip = buildTip(state, chosen);
       render();
+    }
+
+    function submitFen() {
+      const parsed = parseFen(fenInput.value);
+      if (!parsed) {
+        fenError.classList.add("show");
+        return;
+      }
+      fenError.classList.remove("show");
+      fenInput.value = "";
+      state = parsed;
+      history = [];
+      selectedSq = null;
+      legalTargets.clear();
+      recalculate();
     }
 
     // Event Bindings
@@ -1359,21 +1436,10 @@
       savePrefs();
     });
 
-    btnLoadFen.addEventListener("click", () => {
-      const parsed = parseFen(fenInput.value);
-      if (!parsed) {
-        fenError.classList.add("show");
-        return;
-      }
-      fenError.classList.remove("show");
-      fenInput.value = "";
-      state = parsed;
-      history = [];
-      selectedSq = null;
-      legalTargets.clear();
-      recalculate();
+    btnLoadFen.addEventListener("click", submitFen);
+    fenInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitFen(); }
     });
-
     fenInput.addEventListener("input", () => fenError.classList.remove("show"));
 
     applyOpacityUI();

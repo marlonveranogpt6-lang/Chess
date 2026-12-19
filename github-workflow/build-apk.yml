@@ -28,9 +28,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses
+      - name: Install Android SDK components & accept licenses
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37.0" "build-tools;36.0.0" || \
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Prepare debug keystore
         run: |
@@ -46,26 +48,32 @@ jobs:
       - name: Run unit tests
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest
+          ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
 
       - name: Build Debug APK
         run: |
-          ./gradlew :app:assembleDebug
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk SlateMate.apk
+          ls -lh SlateMate.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: SlateMate-APK
           path: SlateMate.apk
+          if-no-files-found: error
 
       - name: Publish APK to GitHub Releases
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0
+          target_commitish: ${{ github.sha }}
           name: SlateMate v1.0 (Android APK)
-          make_latest: true
+          make_latest: "true"
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
           body: |
             ### SlateMate for Android
             Tap **`SlateMate.apk`** under **Assets** below to download and install on your Android phone.

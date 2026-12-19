@@ -109,10 +109,10 @@ class OverlayService : Service(), LifecycleOwner, SavedStateRegistryOwner, ViewM
       return
     }
 
-    attachOverlayView()
-    repository.setOverlayActive(true)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    attachOverlayView()
+    repository.setOverlayActive(true)
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -187,8 +187,11 @@ class OverlayService : Service(), LifecycleOwner, SavedStateRegistryOwner, ViewM
                 onSwapSide = { repository.swapPlayerSide() },
                 onToggleExpand = { repository.toggleOverlayExpanded() },
                 onDragDelta = { dx, dy ->
-                  overlayParams.x += dx.roundToInt()
-                  overlayParams.y = (overlayParams.y + dy.roundToInt()).coerceAtLeast(0)
+                  val dm = resources.displayMetrics
+                  val maxX = (dm.widthPixels / 2 - (60 * dm.density).roundToInt()).coerceAtLeast(48)
+                  val maxY = (dm.heightPixels - (64 * dm.density).roundToInt()).coerceAtLeast(100)
+                  overlayParams.x = (overlayParams.x + dx.roundToInt()).coerceIn(-maxX, maxX)
+                  overlayParams.y = (overlayParams.y + dy.roundToInt()).coerceIn(0, maxY)
                   composeView?.let { attached ->
                     if (attached.isAttachedToWindow) {
                       windowManager.updateViewLayout(attached, overlayParams)
@@ -341,7 +344,7 @@ class OverlayService : Service(), LifecycleOwner, SavedStateRegistryOwner, ViewM
       )
 
     return NotificationCompat.Builder(this, CHANNEL_ID)
-      .setSmallIcon(R.mipmap.ic_launcher)
+      .setSmallIcon(R.drawable.ic_stat_slatemate)
       .setContentTitle(getString(R.string.overlay_notif_title))
       .setContentText(getString(R.string.overlay_notif_text))
       .setContentIntent(openPendingIntent)

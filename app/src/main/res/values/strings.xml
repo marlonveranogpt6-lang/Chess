@@ -36,7 +36,7 @@
     <string name="status_check">Check</string>
     <string name="status_checkmate">Checkmate</string>
     <string name="status_stalemate">Stalemate</string>
-    <string name="btn_save_html">HTML</string>
+    <string name="btn_save_html">Save Standalone HTML App</string>
     <string name="html_saved_toast">Saved SlateMate.html</string>
     <string name="html_save_failed">Could not save HTML file</string>
 </resources>
